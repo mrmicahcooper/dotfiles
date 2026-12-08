@@ -29,9 +29,15 @@ return {
         vimgrep_arguments = vimgrep_arguments,
       },
       pickers = {
+        file_ignore_patterns = {
+          "^.git/"
+
+        },
         find_files = {
           -- `hidden = true` will still show the inside of `.git/` as it's not `.gitignore`d.
           find_command = { "rg", "--files", "--hidden", "--glob", "!**/.git/*" },
+          hidden = true,
+          no_ignore = true,
         },
         colorscheme = {
           enable_preview = true,
